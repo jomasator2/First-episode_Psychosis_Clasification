@@ -207,8 +207,12 @@ marimo/_lsp/
 __marimo__/
 
 
-# data
+# src ignore
+src/0_comprobations
 src/2_preprocess_data/data/
-
 src/3_classification/data/
-
+src/4_results_viewer/freesurfer_color_LUT
+src/4_results_viewer/plots
+src/5_brain_visualization/brain_3d_visualization_v3_2.py
+src/5_brain_visualization/run_3_2.py
+src/5_brain_visualization/outputs/brain_v3_2.html

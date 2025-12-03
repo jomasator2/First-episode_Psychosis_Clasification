@@ -1,0 +1,654 @@
+{
+  "regions": {
+    "1035": {
+      "name": "ctx-lh-insula",
+      "count": 239,
+      "opacity": 0.5567796610169492,
+      "hemisphere": "LH"
+    },
+    "17": {
+      "name": "Left-Hippocampus",
+      "count": 177,
+      "opacity": 0.43418079096045203,
+      "hemisphere": "LH"
+    },
+    "41": {
+      "name": "Right-Cerebral-White-Matter",
+      "count": 177,
+      "opacity": 0.43418079096045203,
+      "hemisphere": "RH"
+    },
+    "50": {
+      "name": "Right-Caudate",
+      "count": 183,
+      "opacity": 0.446045197740113,
+      "hemisphere": "RH"
+    },
+    "2": {
+      "name": "Left-Cerebral-White-Matter",
+      "count": 159,
+      "opacity": 0.398587570621469,
+      "hemisphere": "LH"
+    },
+    "2002": {
+      "name": "ctx-rh-caudalanteriorcingulate",
+      "count": 261,
+      "opacity": 0.6002824858757062,
+      "hemisphere": "RH"
+    },
+    "1014": {
+      "name": "ctx-lh-medialorbitofrontal",
+      "count": 132,
+      "opacity": 0.34519774011299437,
+      "hemisphere": "LH"
+    },
+    "11": {
+      "name": "Left-Caudate",
+      "count": 194,
+      "opacity": 0.4677966101694916,
+      "hemisphere": "LH"
+    },
+    "1012": {
+      "name": "ctx-lh-lateralorbitofrontal",
+      "count": 218,
+      "opacity": 0.5152542372881356,
+      "hemisphere": "LH"
+    },
+    "14": {
+      "name": "3rd-Ventricle",
+      "count": 74,
+      "opacity": 0.23050847457627122,
+      "hemisphere": "Midline/Other"
+    },
+    "1010": {
+      "name": "ctx-lh-isthmuscingulate",
+      "count": 116,
+      "opacity": 0.31355932203389836,
+      "hemisphere": "LH"
+    },
+    "8": {
+      "name": "Left-Cerebellum-Cortex",
+      "count": 341,
+      "opacity": 0.7584745762711865,
+      "hemisphere": "LH"
+    },
+    "2010": {
+      "name": "ctx-rh-isthmuscingulate",
+      "count": 135,
+      "opacity": 0.3511299435028249,
+      "hemisphere": "RH"
+    },
+    "2023": {
+      "name": "ctx-rh-posteriorcingulate",
+      "count": 253,
+      "opacity": 0.5844632768361583,
+      "hemisphere": "RH"
+    },
+    "2011": {
+      "name": "ctx-rh-lateraloccipital",
+      "count": 267,
+      "opacity": 0.6121468926553673,
+      "hemisphere": "RH"
+    },
+    "2014": {
+      "name": "ctx-rh-medialorbitofrontal",
+      "count": 199,
+      "opacity": 0.47768361581920904,
+      "hemisphere": "RH"
+    },
+    "2035": {
+      "name": "ctx-rh-insula",
+      "count": 240,
+      "opacity": 0.5587570621468927,
+      "hemisphere": "RH"
+    },
+    "2028": {
+      "name": "ctx-rh-superiorfrontal",
+      "count": 195,
+      "opacity": 0.4697740112994351,
+      "hemisphere": "RH"
+    },
+    "1028": {
+      "name": "ctx-lh-superiorfrontal",
+      "count": 208,
+      "opacity": 0.49548022598870056,
+      "hemisphere": "LH"
+    },
+    "1018": {
+      "name": "ctx-lh-parsopercularis",
+      "count": 191,
+      "opacity": 0.461864406779661,
+      "hemisphere": "LH"
+    },
+    "58": {
+      "name": "Right-Accumbens-area",
+      "count": 72,
+      "opacity": 0.2265536723163842,
+      "hemisphere": "RH"
+    },
+    "2019": {
+      "name": "ctx-rh-parsorbitalis",
+      "count": 123,
+      "opacity": 0.32740112994350284,
+      "hemisphere": "RH"
+    },
+    "1031": {
+      "name": "ctx-lh-supramarginal",
+      "count": 150,
+      "opacity": 0.38079096045197747,
+      "hemisphere": "LH"
+    },
+    "1022": {
+      "name": "ctx-lh-postcentral",
+      "count": 265,
+      "opacity": 0.6081920903954803,
+      "hemisphere": "LH"
+    },
+    "1003": {
+      "name": "ctx-lh-caudalmiddlefrontal",
+      "count": 256,
+      "opacity": 0.5903954802259888,
+      "hemisphere": "LH"
+    },
+    "46": {
+      "name": "Right-Cerebellum-White-Matter",
+      "count": 334,
+      "opacity": 0.7446327683615819,
+      "hemisphere": "RH"
+    },
+    "10": {
+      "name": "Left-Thalamus-Proper*",
+      "count": 95,
+      "opacity": 0.2720338983050848,
+      "hemisphere": "LH"
+    },
+    "253": {
+      "name": "CC_Central",
+      "count": 216,
+      "opacity": 0.5112994350282487,
+      "hemisphere": "Midline/Other"
+    },
+    "28": {
+      "name": "Left-VentralDC",
+      "count": 300,
+      "opacity": 0.6774011299435028,
+      "hemisphere": "LH"
+    },
+    "1011": {
+      "name": "ctx-lh-lateraloccipital",
+      "count": 256,
+      "opacity": 0.5903954802259888,
+      "hemisphere": "LH"
+    },
+    "2025": {
+      "name": "ctx-rh-precuneus",
+      "count": 94,
+      "opacity": 0.27005649717514124,
+      "hemisphere": "RH"
+    },
+    "252": {
+      "name": "CC_Mid_Posterior",
+      "count": 209,
+      "opacity": 0.49745762711864416,
+      "hemisphere": "Midline/Other"
+    },
+    "1024": {
+      "name": "ctx-lh-precentral",
+      "count": 298,
+      "opacity": 0.6734463276836159,
+      "hemisphere": "LH"
+    },
+    "251": {
+      "name": "CC_Posterior",
+      "count": 60,
+      "opacity": 0.2028248587570622,
+      "hemisphere": "Midline/Other"
+    },
+    "2017": {
+      "name": "ctx-rh-paracentral",
+      "count": 154,
+      "opacity": 0.3887005649717514,
+      "hemisphere": "RH"
+    },
+    "1030": {
+      "name": "ctx-lh-superiortemporal",
+      "count": 362,
+      "opacity": 0.8,
+      "hemisphere": "LH"
+    },
+    "18": {
+      "name": "Left-Amygdala",
+      "count": 95,
+      "opacity": 0.2720338983050848,
+      "hemisphere": "LH"
+    },
+    "2024": {
+      "name": "ctx-rh-precentral",
+      "count": 215,
+      "opacity": 0.5093220338983051,
+      "hemisphere": "RH"
+    },
+    "1020": {
+      "name": "ctx-lh-parstriangularis",
+      "count": 265,
+      "opacity": 0.6081920903954803,
+      "hemisphere": "LH"
+    },
+    "2026": {
+      "name": "ctx-rh-rostralanteriorcingulate",
+      "count": 136,
+      "opacity": 0.3531073446327684,
+      "hemisphere": "RH"
+    },
+    "1027": {
+      "name": "ctx-lh-rostralmiddlefrontal",
+      "count": 149,
+      "opacity": 0.378813559322034,
+      "hemisphere": "LH"
+    },
+    "26": {
+      "name": "Left-Accumbens-area",
+      "count": 108,
+      "opacity": 0.2977401129943503,
+      "hemisphere": "LH"
+    },
+    "2030": {
+      "name": "ctx-rh-superiortemporal",
+      "count": 304,
+      "opacity": 0.6853107344632768,
+      "hemisphere": "RH"
+    },
+    "53": {
+      "name": "Right-Hippocampus",
+      "count": 140,
+      "opacity": 0.36101694915254245,
+      "hemisphere": "RH"
+    },
+    "1002": {
+      "name": "ctx-lh-caudalanteriorcingulate",
+      "count": 184,
+      "opacity": 0.4480225988700566,
+      "hemisphere": "LH"
+    },
+    "7": {
+      "name": "Left-Cerebellum-White-Matter",
+      "count": 309,
+      "opacity": 0.6951977401129944,
+      "hemisphere": "LH"
+    },
+    "1008": {
+      "name": "ctx-lh-inferiorparietal",
+      "count": 96,
+      "opacity": 0.2740112994350283,
+      "hemisphere": "LH"
+    },
+    "1015": {
+      "name": "ctx-lh-middletemporal",
+      "count": 215,
+      "opacity": 0.5093220338983051,
+      "hemisphere": "LH"
+    },
+    "60": {
+      "name": "Right-VentralDC",
+      "count": 208,
+      "opacity": 0.49548022598870056,
+      "hemisphere": "RH"
+    },
+    "12": {
+      "name": "Left-Putamen",
+      "count": 68,
+      "opacity": 0.21864406779661016,
+      "hemisphere": "LH"
+    },
+    "1017": {
+      "name": "ctx-lh-paracentral",
+      "count": 118,
+      "opacity": 0.31751412429378534,
+      "hemisphere": "LH"
+    },
+    "1023": {
+      "name": "ctx-lh-posteriorcingulate",
+      "count": 174,
+      "opacity": 0.42824858757062156,
+      "hemisphere": "LH"
+    },
+    "49": {
+      "name": "Right-Thalamus-Proper*",
+      "count": 193,
+      "opacity": 0.4658192090395481,
+      "hemisphere": "RH"
+    },
+    "54": {
+      "name": "Right-Amygdala",
+      "count": 96,
+      "opacity": 0.2740112994350283,
+      "hemisphere": "RH"
+    },
+    "1026": {
+      "name": "ctx-lh-rostralanteriorcingulate",
+      "count": 129,
+      "opacity": 0.33926553672316384,
+      "hemisphere": "LH"
+    },
+    "51": {
+      "name": "Right-Putamen",
+      "count": 53,
+      "opacity": 0.18898305084745765,
+      "hemisphere": "RH"
+    },
+    "43": {
+      "name": "Right-Lateral-Ventricle",
+      "count": 98,
+      "opacity": 0.27796610169491526,
+      "hemisphere": "RH"
+    },
+    "47": {
+      "name": "Right-Cerebellum-Cortex",
+      "count": 241,
+      "opacity": 0.5607344632768362,
+      "hemisphere": "RH"
+    },
+    "1019": {
+      "name": "ctx-lh-parsorbitalis",
+      "count": 92,
+      "opacity": 0.26610169491525426,
+      "hemisphere": "LH"
+    },
+    "254": {
+      "name": "CC_Mid_Anterior",
+      "count": 133,
+      "opacity": 0.3471751412429379,
+      "hemisphere": "Midline/Other"
+    },
+    "1016": {
+      "name": "ctx-lh-parahippocampal",
+      "count": 84,
+      "opacity": 0.25028248587570623,
+      "hemisphere": "LH"
+    },
+    "1001": {
+      "name": "ctx-lh-bankssts",
+      "count": 201,
+      "opacity": 0.48163841807909613,
+      "hemisphere": "LH"
+    },
+    "2015": {
+      "name": "ctx-rh-middletemporal",
+      "count": 192,
+      "opacity": 0.4638418079096045,
+      "hemisphere": "RH"
+    },
+    "2001": {
+      "name": "ctx-rh-bankssts",
+      "count": 225,
+      "opacity": 0.5290960451977401,
+      "hemisphere": "RH"
+    },
+    "2016": {
+      "name": "ctx-rh-parahippocampal",
+      "count": 114,
+      "opacity": 0.3096045197740114,
+      "hemisphere": "RH"
+    },
+    "63": {
+      "name": "Right-choroid-plexus",
+      "count": 51,
+      "opacity": 0.18502824858757064,
+      "hemisphere": "RH"
+    },
+    "1009": {
+      "name": "ctx-lh-inferiortemporal",
+      "count": 84,
+      "opacity": 0.25028248587570623,
+      "hemisphere": "LH"
+    },
+    "31": {
+      "name": "Left-choroid-plexus",
+      "count": 46,
+      "opacity": 0.1751412429378531,
+      "hemisphere": "LH"
+    },
+    "2034": {
+      "name": "ctx-rh-transversetemporal",
+      "count": 255,
+      "opacity": 0.5884180790960453,
+      "hemisphere": "RH"
+    },
+    "4": {
+      "name": "Left-Lateral-Ventricle",
+      "count": 96,
+      "opacity": 0.2740112994350283,
+      "hemisphere": "LH"
+    },
+    "2027": {
+      "name": "ctx-rh-rostralmiddlefrontal",
+      "count": 136,
+      "opacity": 0.3531073446327684,
+      "hemisphere": "RH"
+    },
+    "1034": {
+      "name": "ctx-lh-transversetemporal",
+      "count": 199,
+      "opacity": 0.47768361581920904,
+      "hemisphere": "LH"
+    },
+    "2008": {
+      "name": "ctx-rh-inferiorparietal",
+      "count": 117,
+      "opacity": 0.31553672316384185,
+      "hemisphere": "RH"
+    },
+    "2020": {
+      "name": "ctx-rh-parstriangularis",
+      "count": 97,
+      "opacity": 0.2759887005649718,
+      "hemisphere": "RH"
+    },
+    "2012": {
+      "name": "ctx-rh-lateralorbitofrontal",
+      "count": 145,
+      "opacity": 0.3709039548022599,
+      "hemisphere": "RH"
+    },
+    "2022": {
+      "name": "ctx-rh-postcentral",
+      "count": 105,
+      "opacity": 0.29180790960451974,
+      "hemisphere": "RH"
+    },
+    "2003": {
+      "name": "ctx-rh-caudalmiddlefrontal",
+      "count": 113,
+      "opacity": 0.3076271186440678,
+      "hemisphere": "RH"
+    },
+    "2018": {
+      "name": "ctx-rh-parsopercularis",
+      "count": 78,
+      "opacity": 0.23841807909604523,
+      "hemisphere": "RH"
+    },
+    "2013": {
+      "name": "ctx-rh-lingual",
+      "count": 102,
+      "opacity": 0.2858757062146893,
+      "hemisphere": "RH"
+    },
+    "2029": {
+      "name": "ctx-rh-superiorparietal",
+      "count": 131,
+      "opacity": 0.3432203389830509,
+      "hemisphere": "RH"
+    },
+    "1029": {
+      "name": "ctx-lh-superiorparietal",
+      "count": 30,
+      "opacity": 0.14350282485875707,
+      "hemisphere": "LH"
+    },
+    "255": {
+      "name": "CC_Anterior",
+      "count": 184,
+      "opacity": 0.4480225988700566,
+      "hemisphere": "Midline/Other"
+    },
+    "24": {
+      "name": "CSF",
+      "count": 41,
+      "opacity": 0.1652542372881356,
+      "hemisphere": "Midline/Other"
+    },
+    "2009": {
+      "name": "ctx-rh-inferiortemporal",
+      "count": 61,
+      "opacity": 0.20480225988700568,
+      "hemisphere": "RH"
+    },
+    "2031": {
+      "name": "ctx-rh-supramarginal",
+      "count": 127,
+      "opacity": 0.33531073446327686,
+      "hemisphere": "RH"
+    },
+    "1007": {
+      "name": "ctx-lh-fusiform",
+      "count": 119,
+      "opacity": 0.31949152542372883,
+      "hemisphere": "LH"
+    },
+    "1025": {
+      "name": "ctx-lh-precuneus",
+      "count": 88,
+      "opacity": 0.25819209039548024,
+      "hemisphere": "LH"
+    },
+    "1033": {
+      "name": "ctx-lh-temporalpole",
+      "count": 52,
+      "opacity": 0.18700564971751416,
+      "hemisphere": "LH"
+    },
+    "1013": {
+      "name": "ctx-lh-lingual",
+      "count": 92,
+      "opacity": 0.26610169491525426,
+      "hemisphere": "LH"
+    },
+    "1005": {
+      "name": "ctx-lh-cuneus",
+      "count": 141,
+      "opacity": 0.36299435028248594,
+      "hemisphere": "LH"
+    },
+    "77": {
+      "name": "WM-hypointensities",
+      "count": 40,
+      "opacity": 0.1632768361581921,
+      "hemisphere": "Midline/Other"
+    },
+    "16": {
+      "name": "Brain-Stem",
+      "count": 114,
+      "opacity": 0.3096045197740114,
+      "hemisphere": "Midline/Other"
+    },
+    "44": {
+      "name": "Right-Inf-Lat-Vent",
+      "count": 97,
+      "opacity": 0.2759887005649718,
+      "hemisphere": "RH"
+    },
+    "15": {
+      "name": "4th-Ventricle",
+      "count": 37,
+      "opacity": 0.15734463276836158,
+      "hemisphere": "Midline/Other"
+    },
+    "2007": {
+      "name": "ctx-rh-fusiform",
+      "count": 82,
+      "opacity": 0.24632768361581922,
+      "hemisphere": "RH"
+    },
+    "1006": {
+      "name": "ctx-lh-entorhinal",
+      "count": 20,
+      "opacity": 0.12372881355932204,
+      "hemisphere": "LH"
+    },
+    "2033": {
+      "name": "ctx-rh-temporalpole",
+      "count": 58,
+      "opacity": 0.19887005649717515,
+      "hemisphere": "RH"
+    },
+    "2006": {
+      "name": "ctx-rh-entorhinal",
+      "count": 21,
+      "opacity": 0.12570621468926554,
+      "hemisphere": "RH"
+    },
+    "2021": {
+      "name": "ctx-rh-pericalcarine",
+      "count": 40,
+      "opacity": 0.1632768361581921,
+      "hemisphere": "RH"
+    },
+    "1032": {
+      "name": "ctx-lh-frontalpole",
+      "count": 28,
+      "opacity": 0.13954802259887006,
+      "hemisphere": "LH"
+    },
+    "2005": {
+      "name": "ctx-rh-cuneus",
+      "count": 10,
+      "opacity": 0.10395480225988701,
+      "hemisphere": "RH"
+    },
+    "52": {
+      "name": "Right-Pallidum",
+      "count": 25,
+      "opacity": 0.13361581920903956,
+      "hemisphere": "RH"
+    },
+    "1021": {
+      "name": "ctx-lh-pericalcarine",
+      "count": 34,
+      "opacity": 0.15141242937853108,
+      "hemisphere": "LH"
+    },
+    "85": {
+      "name": "Optic-Chiasm",
+      "count": 15,
+      "opacity": 0.11384180790960453,
+      "hemisphere": "Midline/Other"
+    },
+    "5": {
+      "name": "Left-Inf-Lat-Vent",
+      "count": 33,
+      "opacity": 0.14943502824858756,
+      "hemisphere": "LH"
+    },
+    "13": {
+      "name": "Left-Pallidum",
+      "count": 9,
+      "opacity": 0.10197740112994351,
+      "hemisphere": "LH"
+    },
+    "2032": {
+      "name": "ctx-rh-frontalpole",
+      "count": 8,
+      "opacity": 0.1,
+      "hemisphere": "RH"
+    }
+  },
+  "summary": {
+    "total_regions": 107,
+    "total_features": 15199,
+    "opacity_range": [
+      0.1,
+      0.8
+    ]
+  }
+}

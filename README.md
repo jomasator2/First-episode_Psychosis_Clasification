@@ -10,18 +10,20 @@ Machine learning models for classification of First-Episode Psychosis (FEP) vs H
 4. [Step 2: Data Preprocessing](#step-2-data-preprocessing)
 5. [Step 3: Classification and Model Training](#step-3-classification-and-model-training)
 6. [Step 4: Results Visualization](#step-4-results-visualization)
-7. [Complete Pipeline Execution](#complete-pipeline-execution)
+7. [Step 5: Brain 3D Visualization](#step-5-brain-3d-visualization)
+8. [Complete Pipeline Execution](#complete-pipeline-execution)
 
 ---
 
 ## Overview
 
-The pipeline consists of four main steps:
+The pipeline consists of five main steps:
 
 1. **Radiomics Feature Extraction**: Extract radiomic features from MRI images using PyRadiomics
 2. **Data Preprocessing**: Clean, normalize, and prepare features for machine learning
 3. **Classification**: Train and evaluate machine learning models with explainability techniques
 4. **Results Visualization**: Analyze and visualize model performance and interpretability
+5. **Brain 3D Visualization**: Interactive 3D visualization of most discriminative brain regions
 
 ---
 
@@ -39,7 +41,8 @@ First-episode_Psychosis_Clasification/
 │   ├── 1_radiomics/          # Feature extraction
 │   ├── 2_preprocess_data/     # Data preprocessing
 │   ├── 3_classification/      # Model training
-│   └── 4_results_viewer/      # Results visualization
+│   ├── 4_results_viewer/      # Results visualization
+│   └── 5_brain_visualization/ # 3D brain visualization
 ├── README.md
 └── README_all.md
 ```
@@ -326,6 +329,79 @@ The notebook provides interactive widgets for:
 
 ---
 
+## Step 5: Brain 3D Visualization
+
+This step provides interactive 3D visualization of the most discriminative brain regions identified by the classification models.
+
+### 5.1 Setup Environment
+
+Navigate to the brain visualization directory:
+```bash
+cd ../5_brain_visualization
+```
+
+Activate the conda environment:
+```bash
+conda activate brain_visualization
+```
+
+### 5.2 Configuration
+
+Edit the configuration paths in the run script (`run_3_1.py`):
+
+```python
+# Data paths
+brain_path = "path/to/brain.nii"           # MRI brain volume
+seg_path = "path/to/aparc+aseg.nii"        # FreeSurfer segmentation
+lut_path = "../4_results_viewer/freesurfer_color_LUT"  # Color lookup table
+json_path = "region_frequency_data.json"    # Region importance data
+
+# Visualization parameters
+N_REGIONS = 15  # Number of top regions to display
+TITLE = "First-Episode Psychosis: Brain Regions Classification Model"
+DESCRIPTION = "Description of your visualization..."
+BRAIN_OPACITY = 0.08  # Brain surface transparency
+```
+
+### 5.3 Run Visualization
+
+Execute the visualization script:
+```bash
+python run_3_1.py
+```
+
+### 5.4 Features
+
+The 3D brain visualization provides:
+
+1. **Interactive 3D Brain Model**
+   - Rotate, zoom, and pan the brain
+   - Auto-rotation toggle
+   - Semi-transparent brain surface for anatomical context
+
+2. **Region Highlighting**
+   - Top N most discriminative regions colored by FreeSurfer LUT
+   - Region labels and anatomical information
+   - Frequency/importance metrics per region
+
+3. **Context Information Panel**
+   - Study title and description
+   - Model information
+   - Feature importance context
+
+### 5.5 Input Requirements
+
+- **Brain Volume**: FreeSurfer processed `brain.nii` file
+- **Segmentation**: FreeSurfer `aparc+aseg.nii` parcellation
+- **Color LUT**: FreeSurfer color lookup table
+- **Region Data**: JSON file with region importance scores from classification step
+
+### 5.6 Output
+
+The visualization generates an interactive HTML file in the `outputs/` directory that can be opened in any web browser.
+
+---
+
 ## Complete Pipeline Execution
 
 ### Sequential Execution (Recommended for First Run)
@@ -357,6 +433,12 @@ cd ../4_results_viewer
 conda env create -f enviroment.yml
 conda activate jupyter_venv
 jupyter notebook results.ipynb
+# Run all cells in the notebook, then close
+
+# Step 5: Brain 3D Visualization
+cd ../5_brain_visualization
+conda activate brain_visualization
+python run_3_1.py
 ```
 
 ### Automated Pipeline (After Initial Setup)
@@ -401,8 +483,9 @@ conda env list
 ### Activate Specific Environment
 ```bash
 conda activate radiomics              # For feature extraction
-conda activate jupyter_venv           # For preprocessing and visualization
+conda activate jupyter_venv           # For preprocessing and results visualization
 conda activate pyclassification       # For classification
+conda activate brain_visualization    # For 3D brain visualization
 ```
 
 ### Remove Environment (if needed)
@@ -410,6 +493,7 @@ conda activate pyclassification       # For classification
 conda env remove -n radiomics
 conda env remove -n jupyter_venv
 conda env remove -n pyclassification
+conda env remove -n brain_visualization
 ```
 
 ### Update Environment
@@ -459,9 +543,9 @@ If you use this pipeline in your research, please cite:
 ```bibtex
 @software{fep_classification,
   title={First-Episode Psychosis Classification using MRI Radiomics},
-  author={Your Name},
+  author={Jose Manuel Saborit-Torres},
   year={2025},
-  url={https://github.com/yourusername/First-episode_Psychosis_Clasification}
+  url={https://github.com/jomasator2/First-episode_Psychosis_Clasification}
 }
 ```
 
