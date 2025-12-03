@@ -232,38 +232,49 @@ def perform_shap_analysis(
         log_info(f"Beeswarm (standard) saved: {beeswarm_std}")
 
         # ----- Part 4: Beeswarm ordered by max |SHAP| -----
-        beeswarm_ord = shap_dir / "shap_beeswarm_ordered_by_max_abs.png"
-        shap.plots.beeswarm(shap_values, order=shap_values.abs.max(0), max_display=20, log_scale=True, show=False)
-        fig = plt.gcf()
-        plt.tight_layout()
-        fig.set_size_inches(14, 8)
-        plt.subplots_adjust(left=0.4, right=0.95)
-        plt.savefig(beeswarm_ord, dpi=dpi, bbox_inches="tight")
-        plt.close()
-        log_info(f"Beeswarm (ordered by max |SHAP|) saved: {beeswarm_ord}")
+        try:
+            beeswarm_ord = shap_dir / "shap_beeswarm_ordered_by_max_abs.png"
+            shap.plots.beeswarm(shap_values, order=shap_values.abs.max(0), max_display=20, log_scale=True, show=False)
+            fig = plt.gcf()
+            plt.tight_layout()
+            fig.set_size_inches(14, 8)
+            plt.subplots_adjust(left=0.4, right=0.95)
+            plt.savefig(beeswarm_ord, dpi=dpi, bbox_inches="tight")
+            plt.close()
+            log_info(f"Beeswarm (ordered by max |SHAP|) saved: {beeswarm_ord}")
+        except Exception as e:
+            log_warn(f"Could not create ordered beeswarm plot: {e}")
 
         # ----- Part 5: Scatter plots for top features -----
-        scatter_dir = shap_dir / "scatter_plots"
-        scatter_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            scatter_dir = shap_dir / "scatter_plots"
+            scatter_dir.mkdir(parents=True, exist_ok=True)
 
-        mean_abs = np.abs(shap_values.values).mean(axis=0)
-        top_idx = np.argsort(mean_abs)[-15:]
-        top_idx = top_idx[np.argsort(mean_abs[top_idx])[::-1]]
-        top_features = list(X_transformed.columns[top_idx])
+            mean_abs = np.abs(shap_values.values).mean(axis=0)
+            top_idx = np.argsort(mean_abs)[-15:]
+            top_idx = top_idx[np.argsort(mean_abs[top_idx])[::-1]]
+            top_features = list(X_transformed.columns[top_idx])
 
-        for i, feat in enumerate(top_features, start=1):
-            outpath = scatter_dir / f"{i:02d}_{feat}.png"
-            shap.plots.scatter(shap_values[:, feat], color=shap_values, show=False)
-            fig = plt.gcf()
-            ax = plt.gca()
-            if log_beeswarm:
-                ax.set_xscale("log")
-            fig.set_size_inches(10, 6)
-            plt.tight_layout()
-            plt.savefig(outpath, dpi=dpi, bbox_inches="tight")
-            plt.close()
+            for i, feat in enumerate(top_features, start=1):
+                try:
+                    outpath = scatter_dir / f"{i:02d}_{feat}.png"
+                    shap.plots.scatter(shap_values[:, feat], color=shap_values, show=False)
+                    fig = plt.gcf()
+                    ax = plt.gca()
+                    if log_beeswarm:
+                        ax.set_xscale("log")
+                    fig.set_size_inches(10, 6)
+                    plt.tight_layout()
+                    plt.savefig(outpath, dpi=dpi, bbox_inches="tight")
+                    plt.close()
+                except Exception as e:
+                    log_warn(f"Could not create scatter plot for feature {feat}: {e}")
+                    plt.close()  # Close any open figure
 
-        log_info(f"Scatter plots saved under: {scatter_dir}")
+            log_info(f"Scatter plots saved under: {scatter_dir}")
+        except Exception as e:
+            log_warn(f"Could not create scatter plots: {e}")
+            top_features = []
         return True, selected_features, shap_values, top_features
 
     except Exception as e:
@@ -704,24 +715,50 @@ def main() -> None:
         raise SystemExit(2)
 
     # -------------------------------
-    # 3) Bayesian optimization (CV)
+    # 3) Bayesian optimization (CV) or direct fit
     # -------------------------------
     cv = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=rs)
-    log_info("Starting Bayesian optimization with BayesSearchCV...")
-
-    search = BayesSearchCV(
-        estimator=pipe,
-        search_spaces=search_space,
-        scoring=scoring,
-        refit=refit_metric,
-        cv=cv,
-        n_jobs=-1,
-        random_state=rs,
-    )
-    search.fit(X_train_full, y_train_full)
-    best_estimator = search.best_estimator_
-    log_info("Optimization complete.")
-    log_info(f"Best params: {search.best_params_}")
+    
+    # Handle models with no hyperparameters (e.g., Naive Bayes)
+    if not search_space:
+        # No hyperparameters to tune - just fit the pipeline directly
+        log_info("No hyperparameters to tune for this model. Fitting directly...")
+        best_estimator = pipe
+        best_estimator.fit(X_train_full, y_train_full)
+        
+        # Create a mock search object for consistency with the rest of the code
+        class MockSearch:
+            def __init__(self, estimator):
+                self.best_estimator_ = estimator
+                self.best_params_ = {}
+                self.best_index_ = 0
+                self.cv_results_ = {
+                    'mean_test_roc_auc': [np.nan],
+                    'std_test_roc_auc': [np.nan],
+                    'mean_test_f1': [np.nan],
+                    'std_test_f1': [np.nan],
+                    'mean_test_balanced_accuracy': [np.nan],
+                    'std_test_balanced_accuracy': [np.nan],
+                }
+        
+        search = MockSearch(best_estimator)
+        log_info("Model fitted without hyperparameter search.")
+    else:
+        # Normal BayesSearchCV flow for models with hyperparameters
+        log_info("Starting Bayesian optimization with BayesSearchCV...")
+        search = BayesSearchCV(
+            estimator=pipe,
+            search_spaces=search_space,
+            scoring=scoring,
+            refit=refit_metric,
+            cv=cv,
+            n_jobs=-1,
+            random_state=rs,
+        )
+        search.fit(X_train_full, y_train_full)
+        best_estimator = search.best_estimator_
+        log_info("Optimization complete.")
+        log_info(f"Best params: {search.best_params_}")
 
     est_path = out_dir / "best_estimator.pkl"
     joblib.dump(best_estimator, est_path)

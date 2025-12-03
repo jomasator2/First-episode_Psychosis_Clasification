@@ -362,7 +362,7 @@ def main() -> None:
     setup_logging(args.verbose)
 
     # --- Load data ---
-    df = pd.read_csv(args.csv, sep="\t")
+    df = pd.read_csv(args.csv, sep="\t", index_col="ID")
     if "Label" not in df.columns:
         raise ValueError("Input must contain a column named 'Label' as the first column.")
     y = df["Label"].values.astype(int)

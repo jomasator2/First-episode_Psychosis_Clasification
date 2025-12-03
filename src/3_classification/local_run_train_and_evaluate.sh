@@ -8,7 +8,7 @@ set -euo pipefail
 # -----------------------------
 if command -v conda >/dev/null 2>&1; then
   eval "$(conda shell.bash hook)"
-  conda activate pyradiomics
+  conda activate pyclassification
 elif [ -d ".venv" ]; then
   source .venv/bin/activate
 else
@@ -20,9 +20,9 @@ mkdir -p log
 mkdir -p ../4_results_viewer/data
 
 python -u 1_train_and_evaluate.py \
-    --csv features_outcome_df_processed_true.tsv \
+    --csv ./data/df_features_processed_extra_step.tsv \
     --calculate_differences \
     --fine_tune_best_model \
     --results_base ../4_results_viewer/data \
-    --ratios 40 \
+    --ratios 20 \
     -v
