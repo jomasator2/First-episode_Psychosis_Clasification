@@ -400,6 +400,8 @@ The 3D brain visualization provides:
 
 The visualization generates an interactive HTML file in the `outputs/` directory that can be opened in any web browser.
 
+**Example**: A visual example of the study can be viewed at `src/5_brain_visualization/outputs/brain_v3_1.html`
+
 ---
 
 ## Complete Pipeline Execution
