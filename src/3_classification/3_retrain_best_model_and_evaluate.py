@@ -589,6 +589,12 @@ def main() -> None:
         help="Path to selected features file (e.g., selected_features.txt).",
     )
     parser.add_argument(
+        "--force_features",
+        nargs="+",
+        default=None,
+        help="Feature names to force include as covariates (e.g. sex). Added to X even if not in --variables.",
+    )
+    parser.add_argument(
         "-v", "--verbose",
         action="count",
         default=0,
@@ -634,18 +640,49 @@ def main() -> None:
     y = df["Label"].values
     X = df.drop(columns=["Label"])
 
-    # 1.1) Filter to selected features
+    # 1.0) Preserve 'sex' column (if present) for stratified post-hoc metrics (always preserved)
+    sex_col = None
+    sex_col_name = None
+    for candidate in ["sex", "Sex", "SEX"]:
+        if candidate in X.columns:
+            sex_col = X[candidate].values
+            sex_col_name = candidate
+            log_info(f"Found sex column '{candidate}' — will be used for stratified metrics.")
+            break
+    if sex_col is None:
+        log_warn("No sex column found in CSV — stratified metrics by sex will be skipped.")
+
+    # 1.1) Filter to selected features (plus forced features if any)
     log_info(f"Filtering features using: {args.variables}")
     used_vars = [line.strip() for line in Path(args.variables).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    forced: list = []
+    if args.force_features:
+        for name in args.force_features:
+            match = next((c for c in X.columns if c.lower() == name.lower()), None)
+            if match is not None and match not in used_vars:
+                forced.append(match)
+                used_vars.append(match)
+            elif match is None:
+                log_warn(f"Forced feature '{name}' not found in CSV columns — ignoring.")
+        if forced:
+            log_info(f"Forced features added to X as covariates: {forced}")
+
     missing = [c for c in used_vars if c not in X.columns]
     if missing:
         log_warn(f"{len(missing)} features listed but missing in CSV (first 5): {missing[:5]}")
     X = X[[c for c in used_vars if c in X.columns]]
 
-    # Hold-out split (stratified)
-    X_train_full, X_test, y_train_full, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
-    )
+    # Hold-out split (stratified) — también split sex en paralelo
+    if sex_col is not None:
+        X_train_full, X_test, y_train_full, y_test, sex_train, sex_test = train_test_split(
+            X, y, sex_col, test_size=0.2, random_state=42, stratify=y
+        )
+    else:
+        X_train_full, X_test, y_train_full, y_test = train_test_split(
+            X, y, test_size=0.2, random_state=42, stratify=y
+        )
+        sex_test = None
 
     # -------------------------------
     # 2) Pipeline & search space
@@ -672,8 +709,7 @@ def main() -> None:
         )
         search_space = {
             "logisticregression__C": Real(1e-4, 1e3, prior="log-uniform"),
-            "logisticregression__penalty": Categorical(["l1", "l2", "elasticnet"]),
-            "logisticregression__l1_ratio": Real(0.1, 0.9),
+            "logisticregression__l1_ratio": Real(0.0, 1.0),
         }
 
     elif args.model == "RandomForest":
@@ -838,6 +874,49 @@ def main() -> None:
         f.write(report_cr)
         f.write("\n\n")
     log_info("Uncalibrated test metrics appended to report.")
+
+    # -------------------------------
+    # 5.1) Stratified metrics by sex (Revisor 5 C6)
+    # -------------------------------
+    if sex_test is not None:
+        log_info("Computing test metrics stratified by sex...")
+        if hasattr(best_estimator, "predict_proba"):
+            probs_test = best_estimator.predict_proba(X_test)[:, 1]
+        elif hasattr(best_estimator, "decision_function"):
+            probs_test = best_estimator.decision_function(X_test)
+        else:
+            probs_test = None
+
+        sex_labels = {0: "Female", 1: "Male"}
+        strat_rows = []
+        with open(report_path, "a", encoding="utf-8") as f:
+            f.write("=== Test Evaluation stratified by sex (UNcalibrated) ===\n")
+            for sex_val, sex_name in sex_labels.items():
+                mask = np.asarray(sex_test) == sex_val
+                n_sub = int(mask.sum())
+                if n_sub == 0:
+                    f.write(f"  [{sex_name}] no samples in test set\n")
+                    continue
+                y_t = y_test[mask]
+                y_p = y_test_pred[mask]
+                n_pos = int((y_t == 1).sum())
+                n_neg = int((y_t == 0).sum())
+                auc_s = roc_auc_score(y_t, probs_test[mask]) if (probs_test is not None and n_pos > 0 and n_neg > 0) else np.nan
+                balacc_s = balanced_accuracy_score(y_t, y_p) if (n_pos > 0 and n_neg > 0) else np.nan
+                sens_s = recall_score(y_t, y_p, pos_label=1, zero_division=0) if n_pos > 0 else np.nan
+                spec_s = recall_score(y_t, y_p, pos_label=0, zero_division=0) if n_neg > 0 else np.nan
+                f1_s = f1_score(y_t, y_p, zero_division=0)
+                acc_s = accuracy_score(y_t, y_p)
+                f.write(f"  [{sex_name}] n={n_sub} (pos={n_pos}, neg={n_neg})\n")
+                f.write(f"    AUC: {auc_s:.3f} | BalAcc: {balacc_s:.3f} | Sens: {sens_s:.3f} | Spec: {spec_s:.3f} | F1: {f1_s:.3f} | Acc: {acc_s:.3f}\n")
+                strat_rows.append({
+                    "sex": sex_name, "n": n_sub, "n_pos": n_pos, "n_neg": n_neg,
+                    "auc": auc_s, "balanced_accuracy": balacc_s,
+                    "sensitivity": sens_s, "specificity": spec_s, "f1": f1_s, "accuracy": acc_s,
+                })
+            f.write("\n")
+        pd.DataFrame(strat_rows).to_csv(out_dir / "stratified_metrics_by_sex.csv", index=False)
+        log_info("Stratified metrics by sex saved.")
 
     # -------------------------------
     # 6) Calibration (Platt, cv=5) + threshold tuning
