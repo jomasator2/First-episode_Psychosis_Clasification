@@ -96,11 +96,62 @@ sbatch run_radiomics.sh
 - **`calculate.py`**: Main feature extraction script using PyRadiomics
 - **`Params.yaml`**: PyRadiomics configuration parameters
 
-### 1.5 Output
+### 1.5 ROI Selection and Excluded Labels
+
+Features are extracted from the FreeSurfer `aparc+aseg` parcellation using the **Desikan-Killiany atlas** for cortical regions and the standard FreeSurfer subcortical segmentation. The final feature matrix covers **107 ROIs**.
+
+Although the `aparc+aseg` mask contains additional labels, the following **4 labels are explicitly excluded** from extraction (see `EXCLUDED_LABELS` in `calculate.py`):
+
+| Label ID | FreeSurfer Structure | Reason for exclusion |
+|---|---|---|
+| 30 | `Left-vessel` | Vascular artifact; not a tissue region |
+| 62 | `Right-vessel` | Vascular artifact; not a tissue region |
+| 72 | `5th-Ventricle` | Inconsistently segmented; absent in most subjects |
+| 80 | `non-WM-hypointensities` | Diffuse label without a discrete anatomical boundary |
+
+These exclusions ensure that the radiomic feature matrix is aligned with the morphometric baseline (see Step 2.5) and with the ROI mapping in `src/4_results_viewer/data/freesurfer_mapping.csv`.
+
+#### 107 ROIs used
+
+**Cortical regions — left hemisphere** (34 ROIs, label IDs 1001–1035):
+
+`ctx-lh-bankssts` · `ctx-lh-caudalanteriorcingulate` · `ctx-lh-caudalmiddlefrontal` · `ctx-lh-cuneus` · `ctx-lh-entorhinal` · `ctx-lh-fusiform` · `ctx-lh-inferiorparietal` · `ctx-lh-inferiortemporal` · `ctx-lh-isthmuscingulate` · `ctx-lh-lateraloccipital` · `ctx-lh-lateralorbitofrontal` · `ctx-lh-lingual` · `ctx-lh-medialorbitofrontal` · `ctx-lh-middletemporal` · `ctx-lh-parahippocampal` · `ctx-lh-paracentral` · `ctx-lh-parsopercularis` · `ctx-lh-parsorbitalis` · `ctx-lh-parstriangularis` · `ctx-lh-pericalcarine` · `ctx-lh-postcentral` · `ctx-lh-posteriorcingulate` · `ctx-lh-precentral` · `ctx-lh-precuneus` · `ctx-lh-rostralanteriorcingulate` · `ctx-lh-rostralmiddlefrontal` · `ctx-lh-superiorfrontal` · `ctx-lh-superiorparietal` · `ctx-lh-superiortemporal` · `ctx-lh-supramarginal` · `ctx-lh-frontalpole` · `ctx-lh-temporalpole` · `ctx-lh-transversetemporal` · `ctx-lh-insula`
+
+**Cortical regions — right hemisphere** (34 ROIs, label IDs 2001–2035):
+
+Mirror of left hemisphere (`ctx-rh-*`)
+
+**Subcortical and other structures** (39 ROIs):
+
+| Label ID | Structure | Label ID | Structure |
+|---|---|---|---|
+| 2 | Left-Cerebral-White-Matter | 41 | Right-Cerebral-White-Matter |
+| 4 | Left-Lateral-Ventricle | 43 | Right-Lateral-Ventricle |
+| 5 | Left-Inf-Lat-Vent | 44 | Right-Inf-Lat-Vent |
+| 7 | Left-Cerebellum-White-Matter | 46 | Right-Cerebellum-White-Matter |
+| 8 | Left-Cerebellum-Cortex | 47 | Right-Cerebellum-Cortex |
+| 10 | Left-Thalamus-Proper | 49 | Right-Thalamus-Proper |
+| 11 | Left-Caudate | 50 | Right-Caudate |
+| 12 | Left-Putamen | 51 | Right-Putamen |
+| 13 | Left-Pallidum | 52 | Right-Pallidum |
+| 14 | 3rd-Ventricle | 53 | Right-Hippocampus |
+| 15 | 4th-Ventricle | 54 | Right-Amygdala |
+| 16 | Brain-Stem | 58 | Right-Accumbens-area |
+| 17 | Left-Hippocampus | 60 | Right-VentralDC |
+| 18 | Left-Amygdala | 63 | Right-choroid-plexus |
+| 24 | CSF | 77 | WM-hypointensities |
+| 26 | Left-Accumbens-area | 85 | Optic-Chiasm |
+| 28 | Left-VentralDC | 251 | CC_Posterior |
+| 31 | Left-choroid-plexus | 252 | CC_Mid_Posterior |
+| — | — | 253 | CC_Central |
+| — | — | 254 | CC_Mid_Anterior |
+| — | — | 255 | CC_Anterior |
+
+### 1.6 Output
 
 The output TSV file contains:
 - Subject identifiers
-- ROI labels
+- ROI labels (107 ROIs, see Section 1.5)
 - First-order statistics (mean, median, variance, etc.)
 - Texture features (GLCM, GLRLM, GLSZM, etc.)
 - Shape features (volume, surface area, sphericity, etc.)
@@ -152,6 +203,30 @@ Processed features are saved to:
 - `data/features_outcome_df_processed_true.tsv`
 
 This file is used as input for the classification step.
+
+### 2.5 Morphometric Baseline Generation
+
+To support a direct comparison between radiomic and conventional morphometric features (volumes, surface areas, cortical thickness), a separate feature matrix can be generated from FreeSurfer stats files using `generate_csv_volumetrics.py`.
+
+This script reads `lh.aparc.stats`, `rh.aparc.stats`, and `aseg.stats` for each subject and extracts the following measures for the same 107 ROIs used in radiomic extraction:
+
+| Source file | ROI type | Measures extracted |
+|---|---|---|
+| `lh.aparc.stats` | Cortical lh (34 ROIs) | `GrayVol_mm3`, `SurfArea_mm2`, `ThickAvg_mm` |
+| `rh.aparc.stats` | Cortical rh (34 ROIs) | `GrayVol_mm3`, `SurfArea_mm2`, `ThickAvg_mm` |
+| `aseg.stats` | Subcortical / other (39 ROIs) | `Volume_mm3` |
+
+The 4 excluded labels (30, 62, 72, 80 — see Section 1.5) are not present in `freesurfer_mapping.csv` and are therefore not extracted by this script either, keeping both feature matrices consistent.
+
+```bash
+python generate_csv_volumetrics.py \
+    --root   /path/to/freesurfer_subjects/ \
+    --labels data/df_features.tsv \
+    --output data/df_volumetrics.tsv \
+    -v
+```
+
+Output: `data/df_volumetrics.tsv` — same format as `df_features.tsv` (columns `ID`, `Label`, `label{id}_<measure>`), ready to be used as input for the classification pipeline.
 
 ---
 
