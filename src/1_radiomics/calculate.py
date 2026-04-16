@@ -59,6 +59,22 @@ DILATION = False
 CENTER_SLICE = False
 REORIENT = True
 
+# -----------------------------
+# Labels excluded from feature extraction
+# -----------------------------
+# These four FreeSurfer segmentation labels are present in the aparc+aseg mask
+# but are excluded from radiomic feature extraction because they do not correspond
+# to well-defined, anatomically consistent brain regions suitable for texture analysis:
+#
+#   30  Left-vessel          – vascular artifact, not a tissue region
+#   62  Right-vessel         – vascular artifact, not a tissue region
+#   72  5th-Ventricle        – inconsistently segmented across subjects; absent in most
+#   80  non-WM-hypointensities – diffuse label without a discrete anatomical boundary
+#
+# Excluding them keeps the final feature matrix aligned with the 107 ROIs documented
+# in src/4_results_viewer/data/freesurfer_mapping.csv and used in all downstream steps.
+EXCLUDED_LABELS: frozenset[int] = frozenset({30, 62, 72, 80})
+
 
 # -----------------------------
 # Data structures
@@ -188,9 +204,10 @@ def run(row: tuple[int, pd.Series]) -> Tuple[pd.Series | pd.DataFrame, float]:
     image, mask = maybe_center_slice(image, mask)
     mask = maybe_shift_mask(mask)
 
-    # Labels present in the mask
+    # Labels present in the mask (background=0 and excluded labels are skipped)
     labels = np.unique(sitk.GetArrayFromImage(mask).ravel())
-    labels = [int(l) for l in labels]  # keep original behavior (includes 0 if present)
+    labels = [int(l) for l in labels if int(l) != 0 and int(l) not in EXCLUDED_LABELS]
+    logger.debug("Labels after exclusion filter: %s", labels)
 
     # Optional morphology
     mask = maybe_morphology(mask, labels)
